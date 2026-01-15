@@ -110,7 +110,7 @@ int main()
                 wstring cmd = L"ffmpeg -loglevel error -i \"" + video_path.wstring() + L"\" " +
                     L"-i \"" + audio_path.wstring() + L"\" " +
                     L"-c copy -y \"" + output_file.wstring() + L"\"";
-                /*wcout << L"\nCMD: " << cmd << endl;*/
+                wcout << L"\nCMD: " << cmd << endl;
 
                 int result = _wsystem(cmd.c_str());
                 if (result == 0) {
