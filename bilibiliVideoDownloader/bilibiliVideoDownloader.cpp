@@ -11,6 +11,10 @@ using namespace std;
 
 const string OUTPUT_DIR_NAME = "[Merged_Videos]";
 
+string path_to_utf8_str(const fs::path& p) {
+    auto u8 = p.u8string();
+    return string(u8.begin(), u8.end());
+}
 string clean_filename(string title) {
     regex illegal_chars(R"([\\/*?:"<>|])");
     string cleaned = regex_replace(title, illegal_chars, "");
@@ -60,7 +64,7 @@ int main()
 
     if (!fs::exists(base_dir)) {
         cout << "Error: Path does not exist!" << endl;
-        cout << "Read path: [" << base_dir.string() << "]" << endl;
+        cout << "Read path: [" << path_to_utf8_str(base_dir) << "]" << endl;
         system("pause");
         return 1;
     }
@@ -69,7 +73,7 @@ int main()
     if (!fs::exists(output_dir)) {
         fs::create_directories(output_dir);
     }
-    cout << "Scanning: " << base_dir.string() << " ..." << endl;
+    cout << "Scanning: " << path_to_utf8_str(base_dir) << " ..." << endl;
     cout << "------------------------------------------" << endl;
 
     int success_count = 0;
@@ -87,7 +91,7 @@ int main()
                     filename = get_title_from_json(json_path);
                 }
                 else {
-                    filename = clean_filename(parent_dir.filename().string());
+                    filename = clean_filename(path_to_utf8_str(parent_dir.filename()));
                 }
                 if (filename.empty()) {
                     filename = "video_" + to_string(rand());
@@ -114,7 +118,7 @@ int main()
 
                 int result = _wsystem(cmd.c_str());
                 if (result == 0) {
-                    cout << filename << "  -> success!\n";
+                    cout << filename << "  ->  success!\n";
                     success_count++;
                 }
                 else {
