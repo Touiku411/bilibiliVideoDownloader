@@ -56,7 +56,7 @@ int main()
         input_path.erase(0, 1);
     while (!input_path.empty() && (input_path.back() == '"' || input_path.back() == ' '))
         input_path.pop_back();
-    fs::path base_dir(input_path);
+    fs::path base_dir = fs::u8path(input_path);
 
     if (!fs::exists(base_dir)) {
         cout << "Error: Path does not exist!" << endl;
